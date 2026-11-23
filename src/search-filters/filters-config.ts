@@ -18,8 +18,16 @@ export class FiltersConfig implements vscode.Disposable {
 		}
 	});
 
+	/**
+	 * Reads the value from the same level `set()` writes to. `get()` would return object settings
+	 * merged across user/workspace levels, so a pattern from user settings could never be removed.
+	 */
 	get(key: ListKey): Patterns {
-		return vscode.workspace.getConfiguration(SECTION).get<Patterns>(key, {});
+		const values = vscode.workspace.getConfiguration(SECTION).inspect<Patterns>(key);
+		const value = this.target === vscode.ConfigurationTarget.Workspace
+			? values?.workspaceValue
+			: values?.globalValue;
+		return value ?? {};
 	}
 
 	set(key: ListKey, value: Patterns): Thenable<void> {
