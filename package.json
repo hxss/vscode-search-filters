@@ -1,4 +1,9 @@
 {
+  "publisher": "hxss",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/hxss/vscode-search-filters"
+  },
   "name": "search-filters",
   "displayName": "Search Filters",
   "description": "Toggle frequently used include/exclude patterns for Search right from the Search panel",
@@ -112,6 +117,7 @@
   "devDependencies": {
     "@types/node": "24.x",
     "@types/vscode": "1.144.0",
+    "@vscode/vsce": "^4.1.1",
     "eslint": "^10.5.0",
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.61.1"
