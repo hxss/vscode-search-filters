@@ -8,7 +8,7 @@
   "displayName": "Search Filters",
   "description": "Toggle frequently used include/exclude patterns for Search right from the Search panel",
   "license": "MIT",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "icon": "media/icon.png",
   "engines": {
     "vscode": "^1.144.0"
