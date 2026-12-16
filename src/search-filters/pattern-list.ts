@@ -36,7 +36,12 @@ export class PatternList extends vscode.TreeItem {
 	}
 
 	add(pattern: string): Thenable<void> {
-		return this.save({ ...this.patterns, [pattern]: true });
+		return this.enable(pattern);
+	}
+
+	/** Enables the pattern in place, or appends it enabled if the list doesn't have it. */
+	enable(pattern: string): Thenable<void> {
+		return this.setEnabled(pattern, true);
 	}
 
 	/** Renames the pattern in place, keeping its position and checkbox state. */
@@ -51,8 +56,8 @@ export class PatternList extends vscode.TreeItem {
 		return this.save(rest);
 	}
 
-	setEnabled(item: PatternItem, enabled: boolean): Thenable<void> {
-		return this.save({ ...this.patterns, [item.pattern]: enabled });
+	setEnabled(pattern: string, enabled: boolean): Thenable<void> {
+		return this.save({ ...this.patterns, [pattern]: enabled });
 	}
 
 	private save(value: Patterns): Thenable<void> {

@@ -13,17 +13,18 @@ The extension adds a **Filters** view to the Search panel with two lists:
 
 ```
 FILTERS
-├─ Files to include                    (+)
-│   ├─ ☑ src/**                (✎) (🗑)
-│   └─ ☐ **/*.test.ts           (✎) (🗑)
-└─ Files to exclude                    (+)
-    ├─ ☑ **/vendor/**          (✎) (🗑)
-    └─ ☑ **/cache/**           (✎) (🗑)
+├─ Files to include                        (+)
+│   ├─ ☑ src/**               (⇄) (✎) (🗑)
+│   └─ ☐ **/*.test.ts           (⇄) (✎) (🗑)
+└─ Files to exclude                        (+)
+    ├─ ☑ **/vendor/**         (⇄) (✎) (🗑)
+    └─ ☑ **/cache/**          (⇄) (✎) (🗑)
 ```
 
 - **Add** a pattern with the `+` button on a list header.
 - **Edit** a pattern or **remove** it with the buttons on its row. Editing keeps the pattern's position and checkbox state.
 - **Toggle** a pattern with its checkbox to turn it on or off without deleting it.
+- **Swap** a pattern between the lists with the `⇄` button. It is turned off in its list and turned on in the other one. If the other list doesn't have it yet, it is added to the end.
 - **Search updates on its own.** Every change runs the search again. The enabled patterns of each list are joined with `, ` and placed in the matching Search field. A list with nothing enabled clears its field.
 
 Row buttons appear when you hover over a row, as in other VS Code tree views.
@@ -33,6 +34,8 @@ Row buttons appear when you hover over a row, as in other VS Code tree views.
 ## Extension Settings
 
 Patterns are stored in **workspace settings**, so each project has its own lists. They live in `.vscode/settings.json`, or in the `settings` section of your `*.code-workspace` file. If no folder is open, they go to user settings.
+
+When a folder is open, the extension reads and writes **only** workspace settings. Patterns set in user settings are ignored there.
 
 | Setting | Description |
 |---|---|

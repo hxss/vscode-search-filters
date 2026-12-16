@@ -8,13 +8,21 @@
   "displayName": "Search Filters",
   "description": "Toggle frequently used include/exclude patterns for Search right from the Search panel",
   "license": "MIT",
-  "version": "0.0.2",
+  "version": "0.1.0",
   "icon": "media/icon.png",
   "engines": {
     "vscode": "^1.144.0"
   },
   "categories": [
     "Other"
+  ],
+  "keywords": [
+    "search",
+    "filter",
+    "include",
+    "exclude",
+    "glob",
+    "pattern"
   ],
   "activationEvents": [
     "onStartupFinished"
@@ -26,6 +34,12 @@
         "command": "search-filters.addPattern",
         "title": "Add Pattern",
         "icon": "$(add)",
+        "category": "Search Filters"
+      },
+      {
+        "command": "search-filters.swapPattern",
+        "title": "Swap Include/Exclude",
+        "icon": "$(symbol-boolean)",
         "category": "Search Filters"
       },
       {
@@ -82,19 +96,28 @@
           "group": "inline"
         },
         {
-          "command": "search-filters.editPattern",
+          "command": "search-filters.swapPattern",
           "when": "view == search-filters.filters && viewItem == pattern",
           "group": "inline@1"
         },
         {
-          "command": "search-filters.removePattern",
+          "command": "search-filters.editPattern",
           "when": "view == search-filters.filters && viewItem == pattern",
           "group": "inline@2"
+        },
+        {
+          "command": "search-filters.removePattern",
+          "when": "view == search-filters.filters && viewItem == pattern",
+          "group": "inline@3"
         }
       ],
       "commandPalette": [
         {
           "command": "search-filters.addPattern",
+          "when": "false"
+        },
+        {
+          "command": "search-filters.swapPattern",
           "when": "false"
         },
         {

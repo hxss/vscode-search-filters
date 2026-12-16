@@ -4,17 +4,25 @@ export type ListKey = 'include' | 'exclude';
 export type Patterns = Record<string, boolean>;
 
 const SECTION = 'searchFilters';
+/** Changes closer than this are reported as one (e.g. a swap writes both lists). */
+const DEBOUNCE_MS = 50;
 
 /** Reads and writes the `searchFilters.*` settings. */
 export class FiltersConfig implements vscode.Disposable {
 	private readonly emitter = new vscode.EventEmitter<void>();
 
-	/** Fires on any change of `searchFilters.*`: from the view or from a manual settings edit. */
+	/**
+	 * Fires on any change of `searchFilters.*`: from the view or from a manual settings edit.
+	 * Debounced: a burst of changes fires once, after the last one.
+	 */
 	readonly onDidChange = this.emitter.event;
+
+	private timer: NodeJS.Timeout | undefined;
 
 	private readonly subscription = vscode.workspace.onDidChangeConfiguration(e => {
 		if (e.affectsConfiguration(SECTION)) {
-			this.emitter.fire();
+			clearTimeout(this.timer);
+			this.timer = setTimeout(() => this.emitter.fire(), DEBOUNCE_MS);
 		}
 	});
 
@@ -42,6 +50,7 @@ export class FiltersConfig implements vscode.Disposable {
 	}
 
 	dispose(): void {
+		clearTimeout(this.timer);
 		this.subscription.dispose();
 		this.emitter.dispose();
 	}

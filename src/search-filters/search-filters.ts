@@ -35,6 +35,7 @@ export class SearchFilters implements vscode.TreeDataProvider<FilterNode> {
 				void this.applyFilters();
 			}),
 			vscode.commands.registerCommand('search-filters.addPattern', (list: PatternList) => this.addPattern(list)),
+			vscode.commands.registerCommand('search-filters.swapPattern', (item: PatternItem) => this.swapPattern(item)),
 			vscode.commands.registerCommand('search-filters.editPattern', (item: PatternItem) => this.editPattern(item)),
 			vscode.commands.registerCommand('search-filters.removePattern', (item: PatternItem) => item.list.remove(item)),
 		);
@@ -64,6 +65,13 @@ export class SearchFilters implements vscode.TreeDataProvider<FilterNode> {
 		}
 	}
 
+	/** Turns the pattern off in its list and on in the opposite one (appending it there if missing). */
+	private async swapPattern(item: PatternItem): Promise<void> {
+		const target = item.list === this.include ? this.exclude : this.include;
+		await item.list.setEnabled(item.pattern, false);
+		await target.enable(item.pattern);
+	}
+
 	private async askPattern(list: PatternList, title: string, current?: string): Promise<string | undefined> {
 		const value = await vscode.window.showInputBox({
 			title,
@@ -87,7 +95,7 @@ export class SearchFilters implements vscode.TreeDataProvider<FilterNode> {
 	private async onCheckboxChange(e: vscode.TreeCheckboxChangeEvent<FilterNode>): Promise<void> {
 		for (const [node, state] of e.items) {
 			if (node instanceof PatternItem) {
-				await node.list.setEnabled(node, state === vscode.TreeItemCheckboxState.Checked);
+				await node.list.setEnabled(node.pattern, state === vscode.TreeItemCheckboxState.Checked);
 			}
 		}
 	}
