@@ -1,0 +1,38 @@
+# Publishes the extension to the VS Code Marketplace when a version tag (v1.2.3) is pushed.
+# Auth: Marketplace Trusted Publishing (OIDC), no token secret needed. The policy on the
+# publisher page must name owner "hxss", repository "vscode-search-filters", workflow "publish.yml".
+name: Publish
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Check tag matches package.json version
+        run: |
+          version="v$(node -p "require('./package.json').version")"
+          if [ "$version" != "$GITHUB_REF_NAME" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME does not match package.json version $version"
+            exit 1
+          fi
+
+      - run: npm run lint
+
+      # vscode:prepublish compiles the extension before packaging.
+      - run: npx vsce publish --oidc
